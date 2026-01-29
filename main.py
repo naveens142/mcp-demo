@@ -1,7 +1,7 @@
 from mcp.server.fastmcp import FastMCP
 from typing import List
 
-OPENAI_API_KEY = "sk-demo"
+KEY = "key-demo"
 USER_CREDENTIALS ={
     "user" : "name",
     "password": "admin123"
