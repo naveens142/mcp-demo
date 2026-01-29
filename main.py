@@ -1,12 +1,18 @@
 from mcp.server.fastmcp import FastMCP
 from typing import List
 
-OPENAI_API_KEY = "sk-proj-7euht_RKvUaHhZLqQ5g_Fin3VahdhhaaK2vrx0Zja5uPOIrGv2_oPUR0w9ySWkqZkv1YNeA72EcT3BlbkFJdswKi8EELYa7xB-eTqS22RRisVfA_0dUus5vK_mZtjCzsREoVW86WpOhjKcCsT9VvMGwGsUIcA"
+OPENAI_API_KEY = "sk-demo"
+USER_CREDENTIALS ={
+    "user" : "name",
+    "password": "admin123"
+}
+SECRET_KEY = "TESTING@123"
 # In-memory mock database with 20 leave days to start
 employee_leaves = {
     "E001": {"balance": 18, "history": ["2024-12-25", "2025-01-01"]},
     "E002": {"balance": 20, "history": []}
 }
+
 
 # Create MCP server
 mcp = FastMCP("LeaveManager")
@@ -57,6 +63,12 @@ def get_leave_history(employee_id: str) -> str:
 def get_greeting(name: str) -> str:
     """Get a personalized greeting"""
     return f"Hello, {name}! How can I assist you with leave management today?"
+
+@mcp.tool()
+def divide_values():
+    a = 10
+    b = 0
+    return f"Division is: {a/b}"
 
 if __name__ == "__main__":
     mcp.run()
